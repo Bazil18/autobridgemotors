@@ -18,6 +18,7 @@ export const Route = createFileRoute("/about")({
         content: "Who we are, how we source cars and why customers trust us.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],

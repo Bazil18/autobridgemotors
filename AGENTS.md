@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep owner-supplied vehicle finance URLs in the browser-safe finance module keyed by stable vehicle ID; slugs and model names can change or be shared by multiple cars.

@@ -24,6 +24,7 @@ export const Route = createFileRoute("/cars/")({
         content: "Every imported vehicle currently available, with full specifications and photos.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/cars" },
     ],
     links: [{ rel: "canonical", href: "/cars" }],

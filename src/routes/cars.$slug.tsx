@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { VehicleGallery } from "@/components/site/VehicleGallery";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Button } from "@/components/ui/button";
 import { SITE, whatsappLink } from "@/lib/site";
+import { vehicleFinanceUrl } from "@/lib/finance";
 import {
   fetchVehicleBySlug,
   formatMileage,
@@ -36,6 +37,11 @@ export const Route = createFileRoute("/cars/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(v.images[0]?.startsWith("https://") ? [
+          { property: "og:image", content: v.images[0] },
+          { name: "twitter:image", content: v.images[0] },
+        ] : []),
         { property: "og:url", content: `/cars/${params.slug}` },
       ],
       links: [{ rel: "canonical", href: `/cars/${params.slug}` }],
@@ -86,6 +92,7 @@ function VehiclePage() {
   const vehicle = (data ?? initial.vehicle) as Vehicle;
   const title = vehicleTitle(vehicle);
   const sold = vehicle.status === "sold";
+  const financeUrl = vehicleFinanceUrl(vehicle);
   const enquiryText = `Hi, I'm interested in the ${title}${vehicle.variant ? ` ${vehicle.variant}` : ""}.`;
 
   return (
@@ -184,6 +191,13 @@ function VehiclePage() {
               )}
 
               <div className="mt-6 grid gap-2">
+                {financeUrl && (
+                  <Button asChild size="lg" variant="outline" className="border-border bg-transparent uppercase tracking-widest">
+                    <a href={financeUrl} target="_blank" rel="noopener noreferrer">
+                      Finance this car <ArrowUpRight className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
                 <Button asChild size="lg" className="uppercase tracking-widest">
                   <a href={whatsappLink(enquiryText)} target="_blank" rel="noreferrer">
                     <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp about this car

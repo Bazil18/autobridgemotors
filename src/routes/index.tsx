@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Award, Car, Globe2, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowUpRight, Award, Car, Globe2, ShieldCheck, Wrench } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { VehicleCard } from "@/components/site/VehicleCard";
 import { Button } from "@/components/ui/button";
 import { vehiclesQuery, type Vehicle } from "@/lib/vehicles";
 import { SITE } from "@/lib/site";
+import { GENERAL_FINANCE_URL } from "@/lib/finance";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,6 +76,20 @@ function Index() {
               New stock is arriving shortly — get in touch and we'll let you know first.
             </p>
           )}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-[var(--surface)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-12 sm:px-8 lg:px-12">
+          <div>
+            <p className="eyebrow">Finance available</p>
+            <h2 className="mt-3 text-3xl sm:text-4xl">CAR FINANCE WITH LOANITT</h2>
+          </div>
+          <Button asChild size="lg" className="uppercase tracking-widest">
+            <a href={GENERAL_FINANCE_URL} target="_blank" rel="noopener noreferrer">
+              Explore finance <ArrowUpRight className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </div>
       </section>
 
