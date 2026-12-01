@@ -95,6 +95,7 @@ export type Database = {
           engine_size: number | null
           featured: boolean
           features: string[]
+          finance_url: string | null
           fuel: string
           id: string
           images: string[]
@@ -127,6 +128,7 @@ export type Database = {
           engine_size?: number | null
           featured?: boolean
           features?: string[]
+          finance_url?: string | null
           fuel?: string
           id?: string
           images?: string[]
@@ -158,6 +160,7 @@ export type Database = {
           engine_size?: number | null
           featured?: boolean
           features?: string[]
+          finance_url?: string | null
           fuel?: string
           id?: string
           images?: string[]

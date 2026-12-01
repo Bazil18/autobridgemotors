@@ -11,7 +11,26 @@ const VEHICLE_FINANCE_LINKS: Readonly<Record<string, string>> = {
   "b0e6186f-2879-47d6-88ba-f06000da7121": "https://www.donedeal.ie/car-finance?dealerId=5164&dealerName=Autobridge+Motors+Ireland&adId=42942849&provider=loanitt&make=Toyota&model=Aqua&variant=AQUA+DAA-NHP10&mileage=89117&mileageType=Kilometers&year=2019&price=11999&sellerType=DEALER&minimumDepositValue=0&minimumDepositPercentage=0&motorCategory=Cars&section=Cars&location=Dublin&mainSection=Cars+%26+Motor&trustedDealer=false&redirectUrl=https%3A%2F%2Fmy.loanitt.ie%2Finit%2Fmotor%3FadId%3D42942849%26make%3DToyota%26model%3DAqua%26dealerId%3D5164%26dealerName%3DAutobridge%2BMotors%2BIreland%26year%3D2019%26pAmount%3D11999%26mileage%3D89117%26mileageType%3DKilometers%26utm_source%3DDoneDeal%26utm_medium%3DDoneDeal%26utm_campaign%3DDoneDeal%2BLoans%2BDealer%2BPage%26trigger%3Ddonedealloans%26purpose%3Dcar%26registration%3DQMY2HQDTD4ARFEEZHMCNY7QG7M3GJRAKO2NNFRIU%26sellerType%3DDEALER%26section%3DCars%26location%3DDublin%26mainSection%3DCars%2B%2526%2BMotor%26trustedDealer%3Dfalse",
 };
 
-export function vehicleFinanceUrl(vehicle: Pick<Vehicle, "id" | "price_on_request">) {
+export function normaliseFinanceUrl(value: string | null | undefined) {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function vehicleFinanceUrl(
+  vehicle: Pick<Vehicle, "id" | "price_on_request"> & { finance_url?: string | null },
+) {
   if (vehicle.price_on_request) return null;
-  return VEHICLE_FINANCE_LINKS[vehicle.id] ?? null;
+
+  // Undefined keeps the original owner-supplied fallback for older callers;
+  // an explicit null from the stock manager means the button is switched off.
+  const candidate =
+    vehicle.finance_url === undefined ? VEHICLE_FINANCE_LINKS[vehicle.id] : vehicle.finance_url;
+  return normaliseFinanceUrl(candidate);
 }

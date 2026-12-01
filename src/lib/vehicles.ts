@@ -26,6 +26,7 @@ export interface Vehicle {
   features: string[];
   images: string[];
   video_url: string | null;
+  finance_url: string | null;
   status: string;
   featured: boolean;
   created_at: string;

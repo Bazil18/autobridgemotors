@@ -9,6 +9,13 @@
 - [x] Add the supplied Prius, Corolla, Tucson and Aqua links to their matching cars.
 - [x] Set the shown prices to the link prices (Prius €23,999 + mileage 45,531, Corolla €18,400, Tucson €22,450, Aqua €11,999) and verify on the car pages.
 
+# Staff finance controls
+
+- [x] Add an optional finance link field to the stock manager's vehicle editor.
+- [x] Carry the five existing links into the staff-editable field and allow staff to change or clear them.
+- [x] Show the red finance button only for valid secure links on cars that are not Price on Request.
+- [x] Test adding and removing a link through the signed-in staff editor and checking the public page.
+
 # Vehicle addresses
 
 - [x] Correct the Prius, Yaris, Corolla and Tucson addresses and redirect their old addresses.

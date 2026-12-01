@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { imageUrl } from "@/lib/images";
+import { normaliseFinanceUrl } from "@/lib/finance";
 import { makeSlug, uniqueVehicleSlug } from "@/lib/vehicle-slugs";
 import {
   BODY_TYPES,
@@ -48,6 +49,7 @@ const EMPTY: Form = {
   status: "available",
   featured: false,
   price_on_request: false,
+  finance_url: "",
   images: [],
   features: [],
   featuresText: "",
@@ -110,6 +112,10 @@ function VehicleEditorPage() {
         .split("\n")
         .map((s) => s.trim())
         .filter(Boolean);
+      const financeUrl = normaliseFinanceUrl(form.finance_url);
+      if (form.finance_url?.trim() && !financeUrl) {
+        throw new Error("Enter a valid finance link starting with https://, or leave it blank.");
+      }
       const payload = {
         slug: makeSlug(form.make ?? "", form.model ?? "", form.year ?? ""),
         make: form.make ?? "",
@@ -132,6 +138,7 @@ function VehicleEditorPage() {
         overview: form.overview || null,
         condition_notes: form.condition_notes || null,
         video_url: form.video_url || null,
+        finance_url: financeUrl,
         status: form.status ?? "available",
         featured: Boolean(form.featured),
         price_on_request: Boolean(form.price_on_request),
@@ -231,6 +238,26 @@ function VehicleEditorPage() {
           {field("Video URL", "video_url")}
           {select("Status", "status", STATUSES)}
         </div>
+
+        <div className="mt-6 space-y-2">
+          <Label htmlFor="finance_url">Finance button link (optional)</Label>
+          <Input
+            id="finance_url"
+            type="url"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="https://www.donedeal.ie/car-finance?..."
+            value={form.finance_url ?? ""}
+            onChange={(e) => set("finance_url", e.target.value)}
+          />
+          <p className="text-sm text-muted-foreground">
+            Paste the full secure finance link to show the red “Finance this car” button on this
+            vehicle’s page. Leave it blank to hide the button. Price on Request vehicles never show
+            a finance button.
+          </p>
+        </div>
+
         <p className="mt-3 text-sm text-muted-foreground">
           The car's web address updates automatically from its make, model and year when you save.
         </p>

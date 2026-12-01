@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENERAL_FINANCE_URL, vehicleFinanceUrl } from "./finance";
+import { GENERAL_FINANCE_URL, normaliseFinanceUrl, vehicleFinanceUrl } from "./finance";
 
 const yarisId = "f2a94fc0-b11f-4ed8-a0ac-f8f701c4e0f7";
 const priusId = "e9577136-8da8-4d8c-b0b2-0506285d248c";
@@ -88,5 +88,35 @@ describe("owner-supplied finance links", () => {
   it("does not invent finance links for cars awaiting the owner's links", () => {
     expect(vehicleFinanceUrl({ id: "935aa9de-fae3-4f4b-9e8a-598db663f682", price_on_request: false })).toBeNull();
     expect(vehicleFinanceUrl({ id: "b28b301a-0fc7-4614-93ad-94f5fabbf570", price_on_request: false })).toBeNull();
+  });
+
+  it("uses a secure link entered by staff for any car", () => {
+    const link = "https://loanitt.ie/car-finance-ireland/";
+    expect(vehicleFinanceUrl({ id: "new-car", price_on_request: false, finance_url: link })).toBe(link);
+  });
+
+  it("lets staff remove an existing car's finance button", () => {
+    expect(vehicleFinanceUrl({ id: yarisId, price_on_request: false, finance_url: null })).toBeNull();
+    expect(vehicleFinanceUrl({ id: yarisId, price_on_request: false, finance_url: "  " })).toBeNull();
+  });
+
+  it("never shows a staff-entered link on a Price on Request car", () => {
+    expect(
+      vehicleFinanceUrl({
+        id: "new-car",
+        price_on_request: true,
+        finance_url: "https://loanitt.ie/car-finance-ireland/",
+      }),
+    ).toBeNull();
+  });
+
+  it("accepts only valid secure finance links", () => {
+    expect(normaliseFinanceUrl(" https://loanitt.ie/car-finance-ireland/ ")).toBe(
+      "https://loanitt.ie/car-finance-ireland/",
+    );
+    expect(normaliseFinanceUrl("http://loanitt.ie/car-finance-ireland/")).toBeNull();
+    expect(normaliseFinanceUrl("javascript:alert(1)")).toBeNull();
+    expect(normaliseFinanceUrl("not a link")).toBeNull();
+    expect(normaliseFinanceUrl("")).toBeNull();
   });
 });
