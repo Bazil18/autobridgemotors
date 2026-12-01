@@ -186,8 +186,7 @@ function VehiclePage() {
                 <Button
                   asChild
                   size="lg"
-                  variant="outline"
-                  className="mt-4 w-full border-border bg-transparent uppercase tracking-widest"
+                  className="mt-4 w-full uppercase tracking-widest"
                 >
                   <a href={financeUrl} target="_blank" rel="noopener noreferrer">
                     Finance this car <ArrowUpRight className="ml-2 h-4 w-4" />
