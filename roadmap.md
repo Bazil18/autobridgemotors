@@ -8,3 +8,9 @@
 - [ ] Add remaining car-specific links — waiting for the owner to supply them.
 - [x] Add the supplied Prius, Corolla, Tucson and Aqua links to their matching cars.
 - [x] Set the shown prices to the link prices (Prius €23,999 + mileage 45,531, Corolla €18,400, Tucson €22,450, Aqua €11,999) and verify on the car pages.
+
+# Vehicle addresses
+
+- [x] Correct the Prius, Yaris, Corolla and Tucson addresses and redirect their old addresses.
+- [x] Regenerate a vehicle's address from its make, model and year whenever it is saved.
+- [x] Test the address rules and verify the corrected pages in the preview.

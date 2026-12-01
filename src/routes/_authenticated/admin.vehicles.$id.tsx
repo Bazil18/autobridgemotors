@@ -10,12 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { imageUrl } from "@/lib/images";
+import { makeSlug, uniqueVehicleSlug } from "@/lib/vehicle-slugs";
 import {
   BODY_TYPES,
   FUEL_TYPES,
   STATUSES,
   TRANSMISSIONS,
-  makeSlug,
   type Vehicle,
 } from "@/lib/vehicles";
 
@@ -111,7 +111,7 @@ function VehicleEditorPage() {
         .map((s) => s.trim())
         .filter(Boolean);
       const payload = {
-        slug: form.slug || makeSlug(form.make ?? "", form.model ?? "", form.year ?? ""),
+        slug: makeSlug(form.make ?? "", form.model ?? "", form.year ?? ""),
         make: form.make ?? "",
         model: form.model ?? "",
         variant: form.variant || null,
@@ -139,18 +139,20 @@ function VehicleEditorPage() {
         images: form.images ?? [],
       };
 
-      // Make sure the web address (slug) is unique — two cars can share make/model/year.
-      const base = payload.slug.replace(/-\d+$/, "") || "car";
-      const { data: taken } = await supabase
+      // Refresh the web address on every save and keep it unique for duplicate cars.
+      const { data: existingVehicles, error: slugError } = await supabase
         .from("vehicles")
-        .select("id, slug")
-        .like("slug", `${base}%`);
-      const others = new Set((taken ?? []).filter((v) => v.id !== id).map((v) => v.slug));
-      if (others.has(payload.slug)) {
-        let n = 2;
-        while (others.has(`${base}-${n}`)) n++;
-        payload.slug = `${base}-${n}`;
-      }
+        .select("id, slug");
+      if (slugError) throw slugError;
+      const takenSlugs = (existingVehicles ?? [])
+        .filter((vehicle) => vehicle.id !== id)
+        .map((vehicle) => vehicle.slug);
+      payload.slug = uniqueVehicleSlug(
+        payload.make,
+        payload.model,
+        payload.year,
+        takenSlugs,
+      );
 
       if (isNew) {
         const { error } = await supabase.from("vehicles").insert(payload);
@@ -229,6 +231,9 @@ function VehicleEditorPage() {
           {field("Video URL", "video_url")}
           {select("Status", "status", STATUSES)}
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          The car's web address updates automatically from its make, model and year when you save.
+        </p>
 
         <div className="mt-6 flex items-center gap-2">
           <input

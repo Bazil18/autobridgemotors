@@ -56,13 +56,6 @@ export function formatMileage(km: number) {
   return `${new Intl.NumberFormat("en-IE").format(km)} km`;
 }
 
-export function makeSlug(make: string, model: string, year: number | string) {
-  return `${make}-${model}-${year}`
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
 export async function fetchPublicVehicles(): Promise<Vehicle[]> {
   const { data, error } = await supabase
     .from("vehicles")

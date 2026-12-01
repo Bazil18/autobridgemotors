@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -7,6 +7,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Button } from "@/components/ui/button";
 import { SITE, whatsappLink } from "@/lib/site";
 import { vehicleFinanceUrl } from "@/lib/finance";
+import { VEHICLE_SLUG_REDIRECTS } from "@/lib/vehicle-slugs";
 import {
   fetchVehicleBySlug,
   formatMileage,
@@ -19,6 +20,15 @@ import {
 
 export const Route = createFileRoute("/cars/$slug")({
   loader: async ({ params }) => {
+    const correctedSlug = VEHICLE_SLUG_REDIRECTS[params.slug];
+    if (correctedSlug) {
+      throw redirect({
+        to: "/cars/$slug",
+        params: { slug: correctedSlug },
+        replace: true,
+        statusCode: 301,
+      });
+    }
     const vehicle = await fetchVehicleBySlug(params.slug);
     if (!vehicle) throw notFound();
     return { vehicle };
