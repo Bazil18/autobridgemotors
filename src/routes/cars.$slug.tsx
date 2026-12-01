@@ -182,6 +182,19 @@ function VehiclePage() {
               {vehicle.variant && <p className="mt-1 text-muted-foreground">{vehicle.variant}</p>}
               <p className="mt-4 font-display text-5xl">{displayPrice(vehicle)}</p>
 
+              {financeUrl && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="mt-4 w-full border-border bg-transparent uppercase tracking-widest"
+                >
+                  <a href={financeUrl} target="_blank" rel="noopener noreferrer">
+                    Finance this car <ArrowUpRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              )}
+
               <div className="mt-6 grid grid-cols-2 gap-x-6">
                 <Spec label="Year" value={vehicle.year} />
                 <Spec label="Mileage" value={formatMileage(vehicle.mileage)} />
@@ -201,13 +214,6 @@ function VehiclePage() {
               )}
 
               <div className="mt-6 grid gap-2">
-                {financeUrl && (
-                  <Button asChild size="lg" variant="outline" className="border-border bg-transparent uppercase tracking-widest">
-                    <a href={financeUrl} target="_blank" rel="noopener noreferrer">
-                      Finance this car <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                )}
                 <Button asChild size="lg" className="uppercase tracking-widest">
                   <a href={whatsappLink(enquiryText)} target="_blank" rel="noreferrer">
                     <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp about this car
