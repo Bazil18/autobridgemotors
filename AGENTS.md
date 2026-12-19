@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep owner-supplied vehicle finance URLs in the browser-safe finance module keyed by stable vehicle ID; slugs and model names can change or be shared by multiple cars.
+- Submit enquiries through a validated server function that stores the record before notifying the owner, with a per-record email key and honeypot; this keeps customer messages even when email fails and avoids exposing sending credentials.

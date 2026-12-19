@@ -21,3 +21,9 @@
 - [x] Correct the Prius, Yaris, Corolla and Tucson addresses and redirect their old addresses.
 - [x] Regenerate a vehicle's address from its make, model and year whenever it is saved.
 - [x] Test the address rules and verify the corrected pages in the preview.
+
+# Enquiry alerts
+
+- [x] Store enquiries before sending an owner email alert, with duplicate-click and bot safeguards.
+- [x] Verify a real form submission is stored and its owner email is sent; remove the test enquiry.
+- [ ] Send alerts to exactly autobridgemotors@outlook.com — requires a verified sending domain unless this is the owner's Lovable sign-in address.
